@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.4.16"
+  version: "1.5.0"
 
 package:
   name: comtypes
@@ -9,10 +9,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/c/comtypes/comtypes-${{ version }}.tar.gz
-  sha256: cd66d1add01265cface4df51ba1e31cd1657e04463c281c802e737e79e1ba93c
+  sha256: 831ddb867bc17bc89cac525b4f32132ebd4bef1ffe6432406ec9f5d858c1a122
 
 build:
-  number: 1
+  number: 0
   skip:
     - not win
   script: ${{ PYTHON }} -m pip install . -vv
@@ -20,7 +20,7 @@ build:
 requirements:
   host:
     - python
-    - setuptools
+    - setuptools >=77.0.0
     - pip
   run:
     - python
