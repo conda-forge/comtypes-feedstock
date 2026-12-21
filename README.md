@@ -25,7 +25,7 @@ Current build status
 
 
 <table><tr>
-    <td>GitHub Actions</td>
+    <td>All platforms:</td>
     <td>
       <a href="https://github.com/conda-forge/comtypes-feedstock/actions/workflows/conda-build.yml">
         <img src="https://github.com/conda-forge/comtypes-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
@@ -198,5 +198,6 @@ In order to produce a uniquely identifiable distribution:
 Feedstock Maintainers
 =====================
 
+* [@jsmolic](https://github.com/jsmolic/)
 * [@nehaljwani](https://github.com/nehaljwani/)
 
