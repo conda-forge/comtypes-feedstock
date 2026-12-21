@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  version: "1.5.0"
+
+package:
+  name: comtypes
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/c/comtypes/comtypes-${{ version }}.tar.gz
+  sha256: 831ddb867bc17bc89cac525b4f32132ebd4bef1ffe6432406ec9f5d858c1a122
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=77.0.0
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - __win
+
+tests:
+  - python:
+      imports:
+        - comtypes
+        - comtypes.client
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - '*'
+
+about:
+  homepage: https://github.com/enthought/comtypes
+  license: MIT
+  license_file: LICENSE.txt
+  summary: pure Python COM package
+  description: |
+    comtypes is a pure Python COM package based on the ctypes ffi foreign
+    function library.The comtypes package makes it easy to access and implement
+    both custom and dispatch based COM interfaces.While the pywin32 package
+    contains superior client side support for dispatch based COM interfaces,it is
+    not possible to access custom COM interfaces unless they are wrapped in
+    C++-code.
+  documentation: http://pythonhosted.org/comtypes/
+  repository: https://github.com/enthought/comtypes/
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+    - jsmolic
