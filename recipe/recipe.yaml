@@ -1,36 +1,39 @@
-{% set name = "comtypes" %}
-{% set version = "1.4.16" %}
-{% set sha256 = "79bdb1e319a3e8cd26cf0aece54ff550aa0bb749625cf74c0cbe3cae2fe764d9" %}
+schema_version: 1
+
+context:
+  version: "1.4.16"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: comtypes
+  version: ${{ version }}
 
 source:
-  fn: {{ name }}-{{ version }}.tar.gz
-  url: https://github.com/enthought/comtypes/archive/{{ version }}.tar.gz
-  sha256: {{ sha256 }}
+  url: https://files.pythonhosted.org/packages/source/c/comtypes/comtypes-${{ version }}.tar.gz
+  sha256: cd66d1add01265cface4df51ba1e31cd1657e04463c281c802e737e79e1ba93c
 
 build:
-  number: 0
-  skip: true  # [not win]
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  number: 1
+  skip:
+    - not win
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
     - python
     - setuptools
     - pip
-
   run:
     - python
 
-test:
-  imports:
-    - comtypes
+tests:
+  - python:
+      imports:
+        - comtypes
+        - comtypes.client
+      pip_check: true
 
 about:
-  home: http://starship.python.net/crew/theller/comtypes/
+  homepage: https://github.com/enthought/comtypes
   license: MIT
   license_file: LICENSE.txt
   summary: pure Python COM package
@@ -41,9 +44,8 @@ about:
     contains superior client side support for dispatch based COM interfaces,it is
     not possible to access custom COM interfaces unless they are wrapped in
     C++-code.
-  doc_url: http://pythonhosted.org/comtypes/
-  doc_source_url: https://github.com/enthought/comtypes/blob/master/docs/source/index.rst
-  dev_url: https://github.com/enthought/comtypes/
+  documentation: http://pythonhosted.org/comtypes/
+  repository: https://github.com/enthought/comtypes/
 
 extra:
   recipe-maintainers:
